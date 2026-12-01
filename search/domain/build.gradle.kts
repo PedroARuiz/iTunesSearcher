@@ -1,7 +1,5 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-
 plugins {
-    alias(libs.plugins.kotlin.jvm)
+    id("itunessearcher.jvm.library")
 }
 
 dependencies {
@@ -9,15 +7,4 @@ dependencies {
     api(project(":track:domain"))
 
     implementation(libs.kotlinx.coroutines.core)
-}
-
-kotlin {
-    compilerOptions {
-        jvmTarget = JvmTarget.JVM_17
-    }
-}
-
-java {
-    sourceCompatibility = JavaVersion.VERSION_17
-    targetCompatibility = JavaVersion.VERSION_17
 }

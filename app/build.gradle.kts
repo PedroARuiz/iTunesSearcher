@@ -1,17 +1,13 @@
 plugins {
-    alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.compose)
+    id("itunessearcher.android.application")
+    id("itunessearcher.compose")
 }
 
 android {
     namespace = "org.edrodev.itunessearcher"
-    compileSdk {
-        version = release(37)
-    }
 
     defaultConfig {
         applicationId = "org.edrodev.itunessearcher"
-        minSdk = 31
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
@@ -26,13 +22,6 @@ android {
                 packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
             }
         }
-    }
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
-    buildFeatures {
-        compose = true
     }
 }
 

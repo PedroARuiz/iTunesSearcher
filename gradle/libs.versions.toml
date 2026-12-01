@@ -69,6 +69,21 @@ mockk = { group = "io.mockk", name = "mockk", version.ref = "mockk" }
 mockk-android = { group = "io.mockk", name = "mockk-android", version.ref = "mockk" }
 google-truth = { group = "com.google.truth", name = "truth", version.ref = "truth" }
 
+# Gradle plugin artifacts — consumed by the build-logic convention plugins
+android-gradlePlugin = { group = "com.android.tools.build", name = "gradle", version.ref = "agp" }
+kotlin-gradlePlugin = { group = "org.jetbrains.kotlin", name = "kotlin-gradle-plugin", version.ref = "kotlin" }
+compose-gradlePlugin = { group = "org.jetbrains.kotlin", name = "compose-compiler-gradle-plugin", version.ref = "kotlin" }
+
+[bundles]
+# Common dependencies shared by feature presentation modules (applied via the
+# itunessearcher.android.feature convention plugin).
+feature = [
+    "androidx-lifecycle-viewmodel-compose",
+    "androidx-navigation-compose",
+    "koin-androidx-compose",
+    "kotlinx-coroutines-core",
+]
+
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 android-library = { id = "com.android.library", version.ref = "agp" }
