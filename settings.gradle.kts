@@ -24,3 +24,11 @@ dependencyResolutionManagement {
 
 rootProject.name = "iTunesSearcher"
 include(":app")
+include(":core:network")
+include(":core:ui")
+include(":track:domain")
+include(":track:data")
+include(":track:presentation")
+include(":search:domain")
+include(":search:data")
+include(":search:presentation")
