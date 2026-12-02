@@ -7,7 +7,6 @@ dependencies {
     api(libs.retrofit)
     api(libs.okhttp)
     api(libs.kotlinx.serialization.json)
-    api(libs.koin.core)
 
     implementation(libs.okhttp.logging.interceptor)
     implementation(libs.retrofit.kotlinx.serialization.converter)

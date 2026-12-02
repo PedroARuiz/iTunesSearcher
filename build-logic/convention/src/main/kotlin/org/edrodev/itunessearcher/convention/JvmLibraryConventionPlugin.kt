@@ -12,7 +12,7 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
  * Applies the Kotlin JVM plugin and pins Java/Kotlin to version 17.
  */
 class JvmLibraryConventionPlugin : Plugin<Project> {
-    override fun apply(target: Project) = with(target) {
+    override fun apply(target: Project): Unit = with(target) {
         pluginManager.apply("org.jetbrains.kotlin.jvm")
 
         extensions.configure<JavaPluginExtension> {
@@ -25,5 +25,8 @@ class JvmLibraryConventionPlugin : Plugin<Project> {
                 jvmTarget.set(JvmTarget.JVM_17)
             }
         }
+
+        dependencies.add("implementation", libs.findLibrary("koin-core").get())
+        Unit
     }
 }
