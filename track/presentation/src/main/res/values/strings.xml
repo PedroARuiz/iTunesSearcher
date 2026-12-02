@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="detail_back">Back</string>
+    <string name="detail_not_found">Track not found</string>
+    <string name="detail_error">Something went wrong</string>
+    <string name="detail_album">Album</string>
+    <string name="detail_genre">Genre</string>
+    <string name="detail_released">Released</string>
+    <string name="detail_duration">Duration</string>
+</resources>

@@ -10,7 +10,7 @@ import org.gradle.kotlin.dsl.configure
  * Applies the Android library plugin and the shared Android configuration.
  */
 class AndroidLibraryConventionPlugin : Plugin<Project> {
-    override fun apply(target: Project) = with(target) {
+    override fun apply(target: Project): Unit = with(target) {
         pluginManager.apply("com.android.library")
 
         extensions.configure<LibraryExtension> {
@@ -22,6 +22,10 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
                 sourceCompatibility = ProjectConfig.JAVA_VERSION
                 targetCompatibility = ProjectConfig.JAVA_VERSION
             }
+        }
+
+        libs.findBundle("unit-test").get().get().forEach { dependency ->
+            dependencies.add("testImplementation", dependency)
         }
     }
 }
