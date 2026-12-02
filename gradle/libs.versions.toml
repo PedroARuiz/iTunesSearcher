@@ -92,6 +92,10 @@ unit-test = [
     "turbine",
     "google-truth",
 ]
+android-ui-test = [
+    "androidx-compose-ui-test-junit4",
+    "androidx-junit",
+]
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

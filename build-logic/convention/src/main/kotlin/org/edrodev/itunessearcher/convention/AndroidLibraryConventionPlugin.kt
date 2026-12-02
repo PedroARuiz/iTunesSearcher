@@ -17,6 +17,7 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
             compileSdk = ProjectConfig.COMPILE_SDK
             defaultConfig {
                 minSdk = ProjectConfig.MIN_SDK
+                testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
             }
             compileOptions {
                 sourceCompatibility = ProjectConfig.JAVA_VERSION
@@ -27,5 +28,10 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
         libs.findBundle("unit-test").get().get().forEach { dependency ->
             dependencies.add("testImplementation", dependency)
         }
+        dependencies.add("androidTestImplementation", dependencies.platform(libs.findLibrary("androidx-compose-bom").get()))
+        libs.findBundle("android-ui-test").get().get().forEach { dependency ->
+            dependencies.add("androidTestImplementation", dependency)
+        }
+        dependencies.add("debugImplementation", libs.findLibrary("androidx-compose-ui-test-manifest").get())
     }
 }
