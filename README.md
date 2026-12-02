@@ -120,3 +120,28 @@ statically checks that the whole graph resolves.
 - **UI tests**: Compose component tests for the detail, search and row composables, and an
   end-to-end navigation test that drives the real `NavHost` and Koin graph with fake
   repositories.
+
+## Out of scope / possible improvements
+
+The following were intentionally left out to keep the test focused and simple:
+
+- **Shared TTL cache**: `TrackCache` and `SearchCache` duplicate the same TTL logic. A generic
+  `InMemoryTtlCache<K, V>` could be extracted, but that would need a shared home module and was
+  not worth expanding the module graph for two small caches.
+- **Persistent cache**: the cache is in-memory only (enough per the spec). A Room/DataStore
+  layer would survive process death and enable offline browsing.
+- **Audio preview**: `Track.previewUrl` is mapped but unused; the detail screen could play the
+  30s preview.
+- **Richer error handling**: a single `Error` state is used. Network vs. parsing vs. empty-body
+  could be distinguished to show more specific messages, with connectivity awareness.
+- **Pagination**: search is capped at `limit=50`; infinite scroll with paging could be added.
+- **Type-safe navigation**: routes are plain strings. Compose Navigation's type-safe routes
+  (via kotlinx.serialization) would remove the stringly-typed argument.
+- **Higher-resolution artwork**: the raw `artworkUrl100` is used; the detail screen could
+  request a larger image by transforming the URL.
+- **Localization & accessibility**: strings are English-only; translations and a full
+  accessibility pass (content descriptions, larger-font layouts) would follow.
+- **Code style checks**: a linter/formatter (ktlint or detekt, e.g. wired through Spotless and a
+  convention plugin) could enforce a consistent code style and catch smells on every build.
+- **CI**: a GitHub Actions workflow could run the unit tests, the code style checks and the
+  instrumentation tests (on an emulator) on every push.
