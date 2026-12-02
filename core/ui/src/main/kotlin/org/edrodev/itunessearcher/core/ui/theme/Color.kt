@@ -1,4 +1,4 @@
-package org.edrodev.itunessearcher.ui.theme
+package org.edrodev.itunessearcher.core.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
