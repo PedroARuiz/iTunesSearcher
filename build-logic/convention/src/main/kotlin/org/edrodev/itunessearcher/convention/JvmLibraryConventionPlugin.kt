@@ -27,6 +27,8 @@ class JvmLibraryConventionPlugin : Plugin<Project> {
         }
 
         dependencies.add("implementation", libs.findLibrary("koin-core").get())
-        Unit
+        libs.findBundle("unit-test").get().get().forEach { dependency ->
+            dependencies.add("testImplementation", dependency)
+        }
     }
 }

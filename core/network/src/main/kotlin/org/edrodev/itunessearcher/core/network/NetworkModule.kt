@@ -7,18 +7,13 @@ import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import org.koin.dsl.module
 import retrofit2.Retrofit
+import java.time.Clock
 
-/** Base URL of the public iTunes Search API. */
 private const val ITUNES_BASE_URL: String = "https://itunes.apple.com/"
 
-/**
- * Koin module providing the shared HTTP stack: a lenient [Json], an [OkHttpClient]
- * with request logging and a [Retrofit] instance pointed at the iTunes Search API.
- *
- * Feature `:data` modules consume the [Retrofit] single to create their own service
- * interfaces via `retrofit.create(...)`.
- */
 val networkModule = module {
+    single<Clock> { Clock.systemUTC() }
+
     single {
         Json {
             ignoreUnknownKeys = true

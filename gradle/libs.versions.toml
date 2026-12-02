@@ -83,6 +83,12 @@ feature = [
     "koin-androidx-compose",
     "kotlinx-coroutines-core",
 ]
+unit-test = [
+    "junit",
+    "mockk",
+    "kotlinx-coroutines-test",
+    "google-truth",
+]
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
